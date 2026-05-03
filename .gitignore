@@ -1,0 +1,16 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Local Xcode config (Apple Developer Team ID, etc.)
+ios/Config.local.xcconfig
+
+# OS
+.DS_Store
+
+# Dependencies (if you add them later)
+node_modules/
+
+# Expo (machine-specific cache & build logs — leaks username, paths, device UDIDs)
+.expo/
