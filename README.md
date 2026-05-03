@@ -24,17 +24,28 @@ Edit `.env` and fill in your `HOME_CONNECT_CLIENT_ID` and `HOME_CONNECT_CLIENT_S
 
 `.env` is gitignored — never commit it.
 
-### 3. Configure Apple Developer Team (iOS only)
+### 3. Apply your Apple Developer Team ID (iOS only)
+
+The committed Xcode project has `DEVELOPMENT_TEAM = ""` so no team ID is checked into git. To build for iOS:
 
 ```bash
 cp ios/Config.local.xcconfig.example ios/Config.local.xcconfig
 ```
 
-Edit `ios/Config.local.xcconfig` and replace `YOUR_APPLE_TEAM_ID` with your Apple Developer Team ID (find it at [developer.apple.com/account](https://developer.apple.com/account) → Membership).
+Edit `ios/Config.local.xcconfig` and replace `YOUR_APPLE_TEAM_ID` with your Apple Developer Team ID (find it at [developer.apple.com/account](https://developer.apple.com/account) → Membership). Then patch it into the Xcode project:
 
-Then open `ios/ovenapp.xcworkspace` in Xcode, select the `ovenapp` target → **Signing & Capabilities**, and pick the matching team. Xcode will write your team ID into `project.pbxproj` locally — **do not commit that change**.
+```bash
+npm run apply-team-id
+```
 
-`ios/Config.local.xcconfig` is gitignored.
+`ios/Config.local.xcconfig` is gitignored. The script modifies `ios/ovenapp.xcodeproj/project.pbxproj` in your working tree — **do not commit that change**. Re-run `npm run apply-team-id` once per machine and any time you run `npx expo prebuild --clean` (which regenerates the `ios/` folder).
+
+If you want git to permanently ignore your local pbxproj edits:
+
+```bash
+git update-index --skip-worktree ios/ovenapp.xcodeproj/project.pbxproj
+# (use --no-skip-worktree to undo)
+```
 
 ### 4. Build the development client (one time per device)
 

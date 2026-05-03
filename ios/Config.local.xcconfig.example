@@ -1,11 +1,8 @@
-// Local Apple Developer config — copy to Config.local.xcconfig (gitignored)
-// and fill in your own Apple Developer Team ID.
+// Local Apple signing config — copy this file to ios/Config.local.xcconfig
+// (gitignored) and fill in your Apple Developer Team ID.
 //
 // Find your Team ID at https://developer.apple.com/account → Membership.
 //
-// After copying, open ios/ovenapp.xcworkspace in Xcode, select the ovenapp
-// target → Signing & Capabilities, and pick the team matching this ID.
-// Xcode will write it back into project.pbxproj locally; do NOT commit
-// that change.
-
+// After editing, run `npm run apply-team-id` from the repo root to patch it
+// into ios/ovenapp.xcodeproj/project.pbxproj before building in Xcode.
 DEVELOPMENT_TEAM = YOUR_APPLE_TEAM_ID
